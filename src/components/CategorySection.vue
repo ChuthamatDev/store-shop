@@ -1,49 +1,50 @@
 <template>
-  <!-- Bento-style Category Grid -->
-  <div class="mb-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-    <!-- Flash Sale Card (ขนาดใหญ่ — col-span-2) -->
+  <div class="mb-section-gap grid grid-cols-2 md:grid-cols-4 gap-gutter">
+    <!-- Flash Sale — col-span-2 -->
     <div
       class="col-span-2 bg-secondary-container rounded-xl p-6 flex flex-col justify-between items-start"
     >
       <div>
-        <h3 class="font-semibold text-xl text-on-secondary-container">
+        <h3
+          class="font-headline-sm text-headline-sm text-on-secondary-container"
+        >
           Flash Sale
         </h3>
-        <!--
-          flashTimer เป็น computed ที่คำนวณเวลานับถอยหลัง
-          ตอนนี้ hardcode ไว้ก่อน — พร้อมต่อ API ได้ทีหลัง
-        -->
-        <p class="text-on-secondary-container/80 text-sm">
+        <p class="text-on-secondary-container/80 text-body-sm font-body-sm">
           Ending in {{ flashTimer }}
         </p>
       </div>
       <div
-        class="w-full h-24 mt-4 bg-white/50 rounded-lg border border-white/20 flex items-center justify-center"
+        class="w-full h-24 mt-4 bg-surface/50 rounded-lg border border-white/20 flex items-center justify-center"
       >
-        <span class="text-primary font-bold text-lg">50% OFF TODAY</span>
+        <span class="text-primary font-bold">50% OFF TODAY</span>
       </div>
     </div>
 
-    <!-- Top Picks Card -->
+    <!-- Top Picks -->
     <div
-      class="bg-yellow-200 rounded-xl p-6 cursor-pointer hover:opacity-90 transition-opacity"
+      class="bg-tertiary-fixed rounded-xl p-6 cursor-pointer hover:opacity-90 transition-opacity"
       @click="$emit('category-click', 'top-picks')"
     >
-      <h3 class="font-semibold text-sm text-yellow-900">Top Picks</h3>
+      <h3 class="font-label-md text-label-md text-on-tertiary-fixed">
+        Top Picks
+      </h3>
       <span
-        class="material-symbols-outlined mt-4 text-4xl text-yellow-900"
-        style="font-variation-settings: 'FILL' 1"
+        class="material-symbols-outlined mt-4 text-4xl text-on-tertiary-fixed"
         >star</span
       >
     </div>
 
-    <!-- New Arrivals Card -->
+    <!-- New Arrivals -->
     <div
-      class="bg-red-100 rounded-xl p-6 cursor-pointer hover:opacity-90 transition-opacity"
+      class="bg-primary-fixed rounded-xl p-6 cursor-pointer hover:opacity-90 transition-opacity"
       @click="$emit('category-click', 'new-arrivals')"
     >
-      <h3 class="font-semibold text-sm text-red-900">New Arrivals</h3>
-      <span class="material-symbols-outlined mt-4 text-4xl text-red-900"
+      <h3 class="font-label-md text-label-md text-on-primary-fixed">
+        New Arrivals
+      </h3>
+      <span
+        class="material-symbols-outlined mt-4 text-4xl text-on-primary-fixed"
         >auto_awesome</span
       >
     </div>
@@ -53,17 +54,13 @@
 <script>
 export default {
   name: "CategorySection",
-
   data() {
     return {
-      // ตั้งค่าเวลาเริ่มต้น (วินาที) — สามารถรับจาก API ได้ทีหลัง
-      secondsLeft: 9912, // 02:45:12
+      secondsLeft: 9912,
       timerInterval: null,
     };
   },
-
   computed: {
-    // แปลงวินาทีเป็น HH:MM:SS
     flashTimer() {
       const h = Math.floor(this.secondsLeft / 3600);
       const m = Math.floor((this.secondsLeft % 3600) / 60);
@@ -71,15 +68,11 @@ export default {
       return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
     },
   },
-
-  // lifecycle hook: ทำงานเมื่อ component ถูก mount ลง DOM
   mounted() {
     this.timerInterval = setInterval(() => {
       if (this.secondsLeft > 0) this.secondsLeft--;
     }, 1000);
   },
-
-  // lifecycle hook: ล้าง interval เมื่อ component ถูกทำลาย (prevent memory leak)
   beforeDestroy() {
     clearInterval(this.timerInterval);
   },

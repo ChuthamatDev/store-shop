@@ -16,8 +16,6 @@ const routes = [
   {
     path: "/product/:id",
     name: "ProductDetail",
-    // Lazy loading: โหลด component เฉพาะเมื่อ navigate มาถึง
-    // ทำให้ bundle ขนาดเล็กลง โหลดครั้งแรกเร็วขึ้น
     component: () => import("../views/ProductDetailView.vue"),
   },
   {
@@ -29,6 +27,11 @@ const routes = [
     path: "/admin",
     name: "Admin",
     component: () => import("../views/AdminView.vue"),
+  },
+  {
+    path: "/login-admin",
+    name: "login-admin",
+    component: () => import("../views/LoingView.vue"),
   },
 ];
 

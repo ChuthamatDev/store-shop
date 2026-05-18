@@ -1,20 +1,14 @@
 <template>
   <div>
-    <!-- Header (fixed position จาก component เอง) -->
     <AppHeader @search="onSearch" />
 
-    <!--
-      main: mt-24 เพื่อดัน content ลงมาจาก fixed header
-      pb-12: padding ด้านล่าง
-    -->
-    <main class="mt-24 pb-12 px-4 md:px-6 max-w-screen-xl mx-auto">
-      <!-- Hero Banner — ส่งข้อมูลผ่าน :banner prop -->
+    <main
+      class="mt-24 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto"
+    >
       <HeroBanner :banner="heroBanner" @cta-click="onHeroCtaClick" />
 
-      <!-- Category Bento Grid -->
       <CategorySection @category-click="onCategoryClick" />
 
-      <!-- Product Grid — ส่ง products, loading state, error ลงไป -->
       <ProductGrid
         :products="products"
         :loading="isLoading"
@@ -24,12 +18,11 @@
       />
     </main>
 
-    <!-- Footer -->
     <AppFooter />
 
-    <!-- FAB (Floating Action Button) — แสดงเฉพาะ mobile -->
+    <!-- FAB mobile -->
     <button
-      class="fixed bottom-6 right-6 bg-red-600 text-white p-4 rounded-full shadow-xl md:hidden active:scale-90 transition-transform"
+      class="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-xl md:hidden active:scale-90 transition-transform"
     >
       <span class="material-symbols-outlined">chat</span>
     </button>
@@ -37,19 +30,14 @@
 </template>
 
 <script>
-// Import components ทั้งหมดที่จะใช้ใน view นี้
 import AppHeader from "@/components/AppHeader.vue";
 import HeroBanner from "@/components/HeroBanner.vue";
 import CategorySection from "@/components/CategorySection.vue";
 import ProductGrid from "@/components/ProductGrid.vue";
 import AppFooter from "@/components/AppFooter.vue";
 
-// '@' คือ alias ของ src/ ที่ Vue CLI ตั้งค่าให้อัตโนมัติ
-
 export default {
   name: "HomeView",
-
-  // ลงทะเบียน components
   components: {
     AppHeader,
     HeroBanner,
@@ -60,7 +48,6 @@ export default {
 
   data() {
     return {
-      // ข้อมูล Hero Banner (จะดึงจาก API ทีหลัง)
       heroBanner: {
         imageUrl:
           "https://lh3.googleusercontent.com/aida-public/AB6AXuAk_Jdf6r1f2-C82GInmWDBRPbqqwBr3CauACvy524jtQLJD1HS-YY-iiWCpFvLoIOUTW7QlgK0caKnaVic_Rru7oSLbuMLioWlI0rjh5eLPRBemSWnNjCKVOdIE6A5VwJH9R9SvFju2KbPQmBwvZ0jgQww0OBb88cs7hKBGVslQXyi72tEZf0jjHo37gaV4MYioLos1csvEG1YfPVcwzw6jFN64eH_zroaRK8I2xm-QuNxJjHK4seCHv2aXsEAAMvmieyTcuzBCp3c",
@@ -71,8 +58,6 @@ export default {
           "Discover the latest in premium wireless audio and smart devices.",
         ctaText: "Shop Now",
       },
-
-      // รายการสินค้า (ข้อมูลชั่วคราว — จะถูกแทนด้วย API call)
       products: [
         {
           id: 1,
@@ -164,56 +149,26 @@ export default {
           price: 32000,
         },
       ],
-
       isLoading: false,
       isLoadingMore: false,
       errorMessage: null,
     };
   },
 
-  // lifecycle hook: ทำงานหลัง component mount
-  // ปกติจะดึงข้อมูลจาก API ตรงนี้
-  mounted() {
-    this.fetchProducts();
-  },
-
   methods: {
-    async fetchProducts() {
-      // TODO: แทนที่ data hardcode ด้านบนด้วย API call
-      // ตัวอย่าง:
-      // this.isLoading = true
-      // try {
-      //   const response = await axios.get('/api/products')
-      //   this.products = response.data
-      // } catch (err) {
-      //   this.errorMessage = 'Failed to load products'
-      // } finally {
-      //   this.isLoading = false
-      // }
-      console.log("Products loaded (using static data for now)");
-    },
-
     async loadMoreProducts() {
       this.isLoadingMore = true;
-      // TODO: โหลดหน้าถัดไปจาก API
-      await new Promise((resolve) => setTimeout(resolve, 1000)); // simulate API delay
+      await new Promise((r) => setTimeout(r, 1000));
       this.isLoadingMore = false;
     },
-
-    onSearch(query) {
-      console.log("Search:", query);
-      // TODO: navigate ไป search page หรือ filter products
-      // this.$router.push({ path: '/search', query: { q: query } })
+    onSearch(q) {
+      console.log("Search:", q);
     },
-
     onHeroCtaClick() {
-      // Scroll ลงไปที่ product grid
-      window.scrollTo({ top: 400, behavior: "smooth" });
+      window.scrollTo({ top: 500, behavior: "smooth" });
     },
-
-    onCategoryClick(categoryId) {
-      console.log("Category clicked:", categoryId);
-      // TODO: filter products ตาม category
+    onCategoryClick(id) {
+      console.log("Category:", id);
     },
   },
 };

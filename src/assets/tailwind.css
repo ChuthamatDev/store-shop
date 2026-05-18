@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    color: #111827;
+  }
+
+  #app {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .px-margin-mobile {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .md\:px-margin-desktop {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .max-w-container-max-width {
+    max-width: 1200px;
+  }
+
+  .py-section-gap {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .pb-section-gap {
+    padding-bottom: 3rem;
+  }
+
+  .mb-section-gap {
+    margin-bottom: 3rem;
+  }
+
+  .gap-gutter {
+    gap: 1.5rem;
+  }
+}
